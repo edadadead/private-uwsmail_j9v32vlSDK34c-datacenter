@@ -1,0 +1,22 @@
+<span class="badge">{{ dc_name }}</span>
+
+<div class="card">
+  <label class="meta" for="dc-select">Data Center</label>
+  <div class="row">
+    <select id="dc-select" style="margin-top: 0;">
+      {% for name, url in data_centers.items() %}
+        <option value="{{ url }}" {% if url == dc_url %}selected{% endif %}>{{ name }} — {{ url }}</option>
+      {% endfor %}
+    </select>
+    <button class="secondary" style="width: auto; margin-top: 0;" onclick="switchDC()">Go</button>
+  </div>
+</div>
+
+<script>
+  function switchDC() {
+    const target = document.getElementById("dc-select").value;
+    if (target && target !== window.location.origin) {
+      window.location.href = target;
+    }
+  }
+</script>
